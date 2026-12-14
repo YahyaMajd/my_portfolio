@@ -1,0 +1,112 @@
+.capstone .section-intro {
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.workflow {
+  position: relative;
+  margin: clamp(24px, 4vw, 36px) 0 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 0;
+  text-align: center;
+}
+
+.workflow svg {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  text-anchor: middle;
+  font: 600 13px Inter, sans-serif;
+  fill: var(--text);
+}
+
+.workflow line { stroke: currentColor; opacity: .55; }
+.workflow g { fill: currentColor; }
+.unused { color: var(--muted); }
+.unused line { stroke-dasharray: 2 5; }
+.chosen { color: var(--accent); }
+.core { stroke: var(--accent); fill: var(--panel); }
+.packet { opacity: 0; }
+.brain path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.brain .impulse {
+  stroke: var(--accent-strong);
+  stroke-dasharray: 30 100;
+  stroke-dashoffset: -70;
+}
+.brain circle { fill: var(--accent-strong); }
+.result { stroke: var(--accent); stroke-width: 4; }
+.workflow button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: var(--accent);
+  font-size: 1rem;
+  background: transparent;
+  border: none;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+/* Each call occupies the first third of its cycle. Aggregate starts 2s later. */
+.workflow { --cycle: 6s; }
+.packet { animation: exchange var(--cycle) var(--delay) ease-in-out infinite; }
+.chosen { animation: select-tool var(--cycle) var(--delay) infinite both; }
+.brain .impulse { animation: thinking 2s ease-in-out infinite; }
+.brain circle { animation: synapse 2s ease-in-out infinite; }
+.brain g:last-child > * { animation-delay: .32s; }
+.result { animation: totals var(--cycle) infinite; }
+.workflow.paused svg * { animation-play-state: paused; }
+
+@keyframes exchange {
+  0%, 33.33%, 100% {
+    opacity: 0;
+    transform: translate(calc(var(--dx) * .33), calc(var(--dy) * .33));
+  }
+  3%, 15% { opacity: 1; fill: var(--accent-strong); }
+  15%, 18% { transform: translate(var(--dx), var(--dy)); }
+  18%, 30% { opacity: 1; fill: var(--accent); }
+}
+
+@keyframes select-tool {
+  0%, 100% { color: var(--muted); }
+  5%, 17% { color: var(--accent-strong); }
+  33%, 57% { color: var(--accent); }
+}
+
+@keyframes thinking {
+  0%, 100% { opacity: 0; }
+  0% { stroke-dashoffset: 30; }
+  20%, 68% { opacity: 1; }
+  78%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+
+@keyframes synapse {
+  0%, 40%, 100% { opacity: .25; }
+  65% { opacity: 1; }
+}
+
+@keyframes totals {
+  0%, 72%, 100% { opacity: 0; }
+  78%, 94% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow button { display: none; }
+}
+
+.workflow button:hover { color: var(--text); }
+
+.capstone .source-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
