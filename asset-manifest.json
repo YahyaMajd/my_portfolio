@@ -1,0 +1,23 @@
+{
+  "files": {
+    "main.css": "/my_portfolio/static/css/main.d6a3cf6a.css",
+    "main.js": "/my_portfolio/static/js/main.ef55c292.js",
+    "static/js/206.9847a648.chunk.js": "/my_portfolio/static/js/206.9847a648.chunk.js",
+    "static/media/Yahya.jpg": "/my_portfolio/static/media/Yahya.e81cb9e739e6595ef8e3.jpg",
+    "static/media/DBMS.jpg": "/my_portfolio/static/media/DBMS.ae4e110d24d595abc8ad.jpg",
+    "static/media/TCP1.png": "/my_portfolio/static/media/TCP1.a505cbbfcf5bad596c89.png",
+    "static/media/TFS.jpg": "/my_portfolio/static/media/TFS.9b28fcce3e6f421b8dc9.jpg",
+    "static/media/inter.woff2": "/my_portfolio/static/media/inter.588fc5440b797bac0df0.woff2",
+    "static/media/ubc-clf.png": "/my_portfolio/static/media/ubc-clf.a35b8e94998fbebf8ccb.png",
+    "static/media/texts.jpg": "/my_portfolio/static/media/texts.63ee5ba85b55b9403a8b.jpg",
+    "static/media/dormdash.webp": "/my_portfolio/static/media/dormdash.bd28fda580d0d32ae45e.webp",
+    "static/media/bloomberg.svg": "/my_portfolio/static/media/bloomberg.9d64afda9a0edd5b59e772f9fc4daad6.svg",
+    "static/media/android.svg": "/my_portfolio/static/media/android.e2e54d5dee11d66f85e00ffe3b239181.svg",
+    "index.html": "/my_portfolio/index.html",
+    "static/media/linkedin.svg": "/my_portfolio/static/media/linkedin.98956d298e14a6384fdb39c42269f2f2.svg"
+  },
+  "entrypoints": [
+    "static/css/main.d6a3cf6a.css",
+    "static/js/main.ef55c292.js"
+  ]
+}
