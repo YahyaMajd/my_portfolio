@@ -93,3 +93,22 @@ test('a project link selects and focuses its article until a category is chosen'
     window.history.replaceState(null, '', originalUrl);
   }
 });
+
+test('Hardware shows one design at a time and defaults to the processor', () => {
+  render(<App />);
+  fireEvent.click(screen.getByRole('button', { name: 'Hardware' }));
+  expect(screen.getByText('2022–2023')).toBeVisible();
+  expect(screen.getByRole('article', { name: 'RISC-V CPU' })).toBeVisible();
+  expect(screen.queryByRole('article', { name: /Multicore Encryption/ })).toBeNull();
+  expect(screen.queryByText(/Repository kept private/)).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Pause processor diagram' }));
+  expect(screen.getByRole('button', { name: 'Resume processor diagram' })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Encryption' }));
+  expect(screen.queryByRole('article', { name: 'RISC-V CPU' })).toBeNull();
+  expect(screen.getByRole('article', { name: /Multicore Encryption/ })).toBeVisible();
+  expect(screen.getByRole('button', { name: 'Pause encryption loop' })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Processor' }));
+  expect(screen.getByRole('button', { name: 'Pause processor diagram' })).toBeVisible();
+  fireEvent.click(screen.getByRole('button', { name: 'Systems' }));
+  expect(screen.queryByText('2022–2023')).toBeNull();
+});

@@ -47,12 +47,42 @@
 .project-info .stack { font-size: .86rem; margin-top: 12px; color: var(--accent); }
 .project-info .source-note { display: inline-block; margin-top: 18px; }
 
+.project-subtabs {
+  display: inline-flex;
+  margin-top: 20px;
+  padding: 3px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.project-subtabs button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: .88rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 6px;
+}
+
+.project-subtabs button:hover { color: var(--text); }
+.project-subtabs button[aria-pressed="true"] {
+  background: rgba(143, 183, 165, .14);
+  color: var(--accent);
+}
+
 @media (max-width: 580px) {
   .project-info { gap: 16px; }
   .era h4 { font-size: 1rem; }
   .project-controls {
-    gap: 3vw;
-    font-size: min(3.75vw, .95rem);
     margin: 18px 0 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    gap: 4px 8px;
+    font-size: .9rem;
   }
 }
+
+.project-subtabs ~ article { scroll-margin-top: 130px; }
