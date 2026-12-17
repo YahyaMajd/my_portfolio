@@ -12,7 +12,6 @@
   background: transparent;
   color: var(--muted);
   padding: 9px 0;
-  cursor: pointer;
 }
 
 .project-controls button:hover { color: var(--text); }

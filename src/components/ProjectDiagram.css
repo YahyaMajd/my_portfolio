@@ -30,7 +30,6 @@
   color: var(--accent);
   background: transparent;
   border: 0;
-  cursor: pointer;
 }
 
 .project-diagram button:hover { color: var(--text); }

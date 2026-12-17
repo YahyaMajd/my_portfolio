@@ -56,3 +56,12 @@ a {
   color: var(--muted);
   font: .75rem/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
+
+button { cursor: pointer; }
+
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  body { cursor: url('./images/cursor.svg') 2 2, auto; }
+  :where(p, h1, h2, h3, h4, figcaption, .source-note, .work-meta) { cursor: text; }
+  a[href], button:enabled { cursor: url('./images/cursor-link.svg') 11 2, pointer; }
+  video { cursor: auto; }
+}

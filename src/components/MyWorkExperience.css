@@ -8,99 +8,145 @@
 }
 
 .work-experience-container {
-  display: grid;
-  gap: 14px;
-  margin-top: 34px;
+  margin-top: 36px;
+  border-bottom: 1px solid var(--line);
 }
 
-.work-card {
+.work-row {
+  display: grid;
+  grid-template-columns: 106px minmax(0, 1fr) 128px;
+  grid-template-areas: "logo info art";
+  align-items: center;
+  gap: 28px;
+  padding: 28px 4px;
+  border-top: 1px solid var(--line);
   text-align: left;
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 18px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.025);
-  padding: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity .65s, transform .65s;
 }
 
-.work-description a { color: var(--accent); }
+.work-experience-section.visible .work-row {
+  opacity: 1;
+  transform: none;
+}
 
 .work-image-wrapper {
+  grid-area: logo;
   display: grid;
   place-items: center;
-  min-height: 112px;
-  border-radius: 6px;
-  background: var(--panel-soft);
-  overflow: hidden;
 }
 
 .work-image {
-  width: 76px;
-  max-height: 76px;
+  width: 100px;
+  max-height: 60px;
   object-fit: contain;
-  filter: saturate(0.82);
 }
 
-.work-info {
-  min-width: 0;
-}
+#bloomberg .work-image { filter: invert(1); }
+#broadcom .work-image { width: 52px; border-radius: 50%; }
+#resses .work-image { width: 60px; border-radius: 50%; }
+#terraforma .work-image,
+#dell .work-image { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
 
+.work-info { grid-area: info; }
 .work-meta {
-  display: flex;
   color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 800;
-}
-
-.work-meta span {
-  border: 1px solid rgba(143, 183, 165, 0.22);
-  border-radius: 999px;
-  padding: 5px 8px;
+  font: .8rem/1.5 ui-monospace, Menlo, monospace;
 }
 
 .work-info h3 {
-  margin: 14px 0 5px;
-  font-size: 1.2rem;
+  margin: 7px 0 4px;
+  font-size: 1.25rem;
+  letter-spacing: -.025em;
+  text-wrap: balance;
 }
 
 .work-info h4 {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   color: var(--muted);
-  font-size: 0.96rem;
-  font-weight: 600;
+  font-size: .96rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
-.work-description {
-  margin: 14px 0 0;
-  padding-left: 18px;
+.work-info p {
+  margin: 10px 0 0;
   color: var(--muted);
-  line-height: 1.65;
+  font: 1rem/1.55 Georgia, 'Times New Roman', serif;
 }
 
-#bloomberg .work-image { filter: invert(1); }
-
-@media (max-width: 640px) {
-  .work-card { grid-template-columns: 1fr; gap: 12px; padding: 18px; }
-  .work-image-wrapper { min-height: 0; background: none; justify-content: start; }
-  .work-image { width: auto; max-width: 76px; height: 38px; }
-  .work-meta { font-size: .74rem; }
+.work-info a {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--accent);
+  font-size: .88rem;
+  text-underline-offset: 4px;
 }
 
-.work-experience-section { will-change: opacity, transform; }
-
-.work-experience-section,
-.work-card {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 1200ms cubic-bezier(.2,.9,.2,1), transform 1000ms cubic-bezier(.2,.9,.2,1);
+.role-illustration {
+  grid-area: art;
+  width: 100%;
+  color: var(--accent);
+  background: radial-gradient(circle, var(--line) .8px, transparent 1px) center / 10px 10px;
 }
 
-.work-experience-section.visible,
-.work-experience-section.visible .work-card {
-  opacity: 1;
-  transform: none;
+.role-illustration .signal {
+  stroke: var(--accent-strong);
+  stroke-width: 2.5;
+  stroke-dasharray: 15 100;
+  animation: role-signal 5s ease-in-out infinite;
+}
+
+.role-illustration .scanner {
+  stroke: var(--accent-strong);
+  animation: role-scan 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes role-signal {
+  from { stroke-dashoffset: 15; }
+  to { stroke-dashoffset: -100; }
+}
+
+@keyframes role-scan {
+  to { transform: translateX(78px); }
+}
+
+/* The supplied image cuts off “Technologies”. Keep the intact Dell mark. */
+#dell .work-image-wrapper {
+  width: 68px;
+  height: 40px;
+  overflow: hidden;
+  justify-self: center;
+  justify-items: start;
+}
+
+#dell .work-image {
+  width: 196px;
+  height: 40px;
+  max-width: none;
+  object-fit: cover;
+}
+
+@media (max-width: 730px) {
+  .work-row { grid-template-columns: 90px minmax(0, 1fr) 98px; gap: 20px; }
+  .work-image { max-width: 90px; }
+}
+
+@media (max-width: 600px) {
+  .work-row {
+    grid-template-columns: 1fr 94px;
+    grid-template-areas: "logo art" "info info";
+    gap: 14px;
+    padding: 24px 0;
+  }
+  .work-image-wrapper { justify-items: start; }
+  #dell .work-image-wrapper { justify-self: start; }
+  .work-image { max-height: 48px; }
+  #broadcom .work-image, #resses .work-image { width: 48px; }
+  .work-meta { font-size: .75rem; }
+  .work-info h3 { font-size: 1.15rem; }
 }

@@ -6,6 +6,7 @@ import broadcom from '../images/Broadcom.png';
 import dell from '../images/Dell.jpg';
 import terraforma from '../images/TFS.jpg';
 import ubc from '../images/UBCLogo.png';
+import RoleIllustration from './RoleIllustration';
 import './MyWorkExperience.css';
 
 const roles = [
@@ -51,34 +52,29 @@ const roles = [
   },
 ];
 
-function ExperienceCard({ role, index }) {
+function ExperienceRow({ role, index }) {
   const { id, title, duration, company, team, imageUrl, logoAlt, platform, description, docLink } = role;
 
   return (
-    <article id={id} tabIndex={-1} className="work-card" style={{ transitionDelay: `${index * 70}ms` }}>
+    <article id={id} tabIndex={-1} className="work-row" style={{ transitionDelay: `${index * 70}ms` }}>
       <div className="work-image-wrapper">
         <img src={imageUrl} alt={logoAlt || ''} className="work-image" />
       </div>
       <div className="work-info">
-        <div className="work-meta"><span>{duration}</span></div>
+        <div className="work-meta">{duration}</div>
         <h3>{title}</h3>
         <h4>
           {[company, team].filter(Boolean).join(' · ')}
           {platform && <img src={platform.logo} alt={platform.name} width="26" height="26" />}
         </h4>
-        {(description || docLink) && (
-          <ul className="work-description">
-            {description && <li>{description}</li>}
-            {docLink && (
-              <li>
-                <a href={docLink} target="_blank" rel="noopener noreferrer">
-                  Placement documentation ↗
-                </a>
-              </li>
-            )}
-          </ul>
+        {description && <p>{description}</p>}
+        {docLink && (
+          <a href={docLink} target="_blank" rel="noopener noreferrer">
+            Placement documentation ↗
+          </a>
         )}
       </div>
+      <RoleIllustration id={id} />
     </article>
   );
 }
@@ -96,7 +92,7 @@ export default function MyWorkExperience() {
       <h2>Industry and research</h2>
       <div className="work-experience-container">
         {roles.map((role, index) => (
-          <ExperienceCard key={role.id} role={role} index={index} />
+          <ExperienceRow key={role.id} role={role} index={index} />
         ))}
       </div>
     </section>
