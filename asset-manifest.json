@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/my_portfolio/static/css/main.d96af2db.css",
-    "main.js": "/my_portfolio/static/js/main.9f6d381f.js",
+    "main.css": "/my_portfolio/static/css/main.af41b63d.css",
+    "main.js": "/my_portfolio/static/js/main.a7d4587f.js",
     "static/media/Yahya.jpg": "/my_portfolio/static/media/Yahya.e81cb9e739e6595ef8e3.jpg",
     "static/media/TFS.jpg": "/my_portfolio/static/media/TFS.9b28fcce3e6f421b8dc9.jpg",
     "static/media/inter.woff2": "/my_portfolio/static/media/inter.588fc5440b797bac0df0.woff2",
@@ -14,7 +14,7 @@
     "static/media/cursor.svg": "/my_portfolio/static/media/cursor.640f6b90a055a8f8b123.svg"
   },
   "entrypoints": [
-    "static/css/main.d96af2db.css",
-    "static/js/main.9f6d381f.js"
+    "static/css/main.af41b63d.css",
+    "static/js/main.a7d4587f.js"
   ]
 }
