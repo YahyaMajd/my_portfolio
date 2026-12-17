@@ -1,0 +1,68 @@
+.project-diagram {
+  position: relative;
+  width: min(100%, 490px);
+  margin: 0;
+  padding: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+}
+
+.project-diagram svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+  text-anchor: middle;
+  font: 600 12px Inter, sans-serif;
+}
+
+.project-diagram text { fill: currentColor; }
+.project-diagram .entry { color: #8bc6ef; }
+.project-diagram .owner { color: var(--accent-strong); }
+.project-diagram .replica { color: var(--accent); }
+
+.project-diagram button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.project-diagram button:hover { color: var(--text); }
+.project-diagram figcaption {
+  display: grid;
+  padding: 0 12px;
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.diagram-packet {
+  fill: none;
+  stroke: var(--accent-strong);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 0 110;
+  animation: project-transfer 2.5s ease-in-out infinite;
+}
+
+@keyframes project-transfer {
+  0% { opacity: 0; stroke-dashoffset: 0; }
+  10% { opacity: 1; stroke-dashoffset: 0; }
+  76% { opacity: 1; stroke-dashoffset: -100; }
+  90%, 100% { opacity: 0; stroke-dashoffset: -100; }
+}
+
+/* Overlay captions to reserve the height of the longest one. */
+.project-diagram figcaption span { grid-area: 1 / 1; }
+.project-diagram .summary { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-diagram button, .diagram-packet, .project-diagram figcaption span { display: none; }
+  .project-diagram figcaption .summary { display: block; }
+}

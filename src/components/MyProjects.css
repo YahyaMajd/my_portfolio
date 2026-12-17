@@ -44,13 +44,9 @@
   padding-bottom: 28px;
 }
 
-.project-info img { width: min(100%, 328px); aspect-ratio: 2; object-fit: contain; }
 .project-info p { margin: 0; color: var(--muted); line-height: 1.65; }
 .project-info .stack { font-size: .86rem; margin-top: 12px; color: var(--accent); }
-.private, .project-link { display: inline-block; margin-top: 18px; }
-.private { color: var(--muted); font-size: .9rem; }
-.project-link { color: var(--text); font-weight: 700; text-underline-offset: 5px; }
-.project-link:hover { color: var(--accent-strong); }
+.project-info .source-note { display: inline-block; margin-top: 18px; }
 
 @media (max-width: 580px) {
   .project-info { gap: 16px; }
@@ -61,5 +57,3 @@
     margin: 18px 0 24px;
   }
 }
-
-#key-value-store img { filter: invert(1) grayscale(1); mix-blend-mode: screen; }

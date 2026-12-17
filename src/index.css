@@ -1,13 +1,58 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@font-face {
+  font-family: Inter;
+  src: url('./fonts/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+:root {
+  --bg: #0b0d10;
+  --panel: #11151a;
+  --panel-soft: #151a20;
+  --text: #f3f0ea;
+  --muted: #a9b0b8;
+  --line: rgba(243, 240, 234, 0.12);
+  --accent: #8fb7a5;
+  --accent-strong: #d8b56d;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+* { box-sizing: border-box; }
+:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 4px; }
+
+html {
+  scroll-padding-top: 100px;
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background:
+    linear-gradient(135deg, rgba(143, 183, 165, 0.1), transparent 28%),
+    radial-gradient(circle at 85% 12%, rgba(216, 181, 109, 0.1), transparent 24%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+.section-intro, .project-description {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.source-note {
+  color: var(--muted);
+  font: .75rem/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }

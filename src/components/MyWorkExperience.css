@@ -1,13 +1,13 @@
-.section-intro {
-  max-width: 620px;
-  margin: 18px 0 0;
-  color: var(--muted);
-  font-size: 1rem;
-  line-height: 1.75;
+.section-kicker {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
 }
 
 .work-experience-container {
-  position: relative;
   display: grid;
   gap: 14px;
   margin-top: 34px;
@@ -18,12 +18,10 @@
   display: grid;
   grid-template-columns: 112px minmax(0, 1fr);
   gap: 18px;
-  align-items: stretch;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.025);
   padding: 14px;
-  color: inherit;
 }
 
 .work-description a { color: var(--accent); }
@@ -50,8 +48,6 @@
 
 .work-meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
   color: var(--accent);
   font-size: 0.78rem;
   font-weight: 800;
@@ -66,7 +62,6 @@
 .work-info h3 {
   margin: 14px 0 5px;
   font-size: 1.2rem;
-  letter-spacing: 0;
 }
 
 .work-info h4 {
@@ -86,10 +81,6 @@
   line-height: 1.65;
 }
 
-.work-description li + li {
-  margin-top: 6px;
-}
-
 #bloomberg .work-image { filter: invert(1); }
 
 @media (max-width: 640px) {
@@ -97,4 +88,19 @@
   .work-image-wrapper { min-height: 0; background: none; justify-content: start; }
   .work-image { width: auto; max-width: 76px; height: 38px; }
   .work-meta { font-size: .74rem; }
+}
+
+.work-experience-section { will-change: opacity, transform; }
+
+.work-experience-section,
+.work-card {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1200ms cubic-bezier(.2,.9,.2,1), transform 1000ms cubic-bezier(.2,.9,.2,1);
+}
+
+.work-experience-section.visible,
+.work-experience-section.visible .work-card {
+  opacity: 1;
+  transform: none;
 }

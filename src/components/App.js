@@ -1,6 +1,5 @@
 import React from 'react';
 import './App.css';
-import '../reveal.css';
 import Navbar from './Navbar';
 import MyProjects from './MyProjects';
 import MyWorkExperience from './MyWorkExperience';

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from './components/App';
 
 test('navigation lists the portfolio sections and keeps LinkedIn as the only contact', () => {
@@ -11,8 +11,12 @@ test('navigation lists the portfolio sections and keeps LinkedIn as the only con
     '#top', '#work-experience', '#capstone', '#projects', ''
   ]);
   expect(screen.queryByText(/resume|résumé|@gmail/i)).toBeNull();
-  expect(screen.getByText("January 2026 – April 2026")).toBeInTheDocument();
-  expect(screen.queryByText(/some interests/i)).toBeNull();
+  expect(screen.queryByText(/some interests|computer engineering graduate/i)).toBeNull();
+});
+
+test('experience shows role dates and team labels', () => {
+  render(<App />);
+  expect(screen.getByText('January 2026 – April 2026')).toBeInTheDocument();
   expect(screen.getByText('September 2026 – Present')).toBeInTheDocument();
   expect(screen.queryByRole('heading', { name: 'Bloomberg' })).toBeNull();
   expect(screen.getAllByRole('img', { name: 'Bloomberg' })).toHaveLength(2);
@@ -21,13 +25,26 @@ test('navigation lists the portfolio sections and keeps LinkedIn as the only con
   }
 });
 
-test('the workflow has a text equivalent and can be paused and resumed', () => {
+test('capstone starts with the video and switches to a pausable workflow', () => {
   render(<App />);
-  expect(screen.queryByText(/computer engineering graduate/i)).toBeNull();
+  const video = screen.getByLabelText('AI Data Scientist demo');
+  expect(video).toBeVisible();
+  expect(video).toHaveAttribute('controls');
+  expect(video).toHaveAttribute('src', expect.stringContaining('capstone-demo.mp4'));
+  fireEvent.click(screen.getByRole('button', { name: 'How it works' }));
+  expect(video).not.toBeVisible();
   fireEvent.click(screen.getByRole('button', { name: /pause tool/i }));
   fireEvent.click(screen.getByRole('button', { name: /resume tool/i }));
   expect(screen.getByRole('button', { name: /pause tool/i })).toBeInTheDocument();
-  expect(screen.getByRole('img', { name: /monthly totals/i })).toBeInTheDocument();
+  const diagram = screen.getByRole('img', { name: /model results/i });
+  const packet = within(diagram).getByTestId('packet');
+  for (const label of [/database via MCP/i, /project context/i, /for preprocessing/i, /receiving prepared/i,
+    /training a model/i, /receiving model results/i, /written answer to the user/i, /question and raw data/i]) {
+    fireEvent.animationIteration(packet);
+    expect(within(diagram).getByText(label)).toBeInTheDocument();
+  }
+  fireEvent.click(screen.getByRole('button', { name: 'Demo' }));
+  expect(video).toBeVisible();
 });
 
 test('projects default to Systems and keep one category selected', () => {
@@ -38,11 +55,16 @@ test('projects default to Systems and keep one category selected', () => {
   expect(screen.getByRole('button', { name: 'Systems', pressed: true })).toBeInTheDocument();
   expect(screen.getByText('Repository kept private out of fairness to future students.')).toBeInTheDocument();
   expect(screen.queryByText('Through 2024')).toBeNull();
+  expect(screen.getByRole('img', { name: /hash ring/i })).toBeVisible();
+  expect(screen.getByText('Distributed systems · Replication · Networking')).toBeVisible();
   select('Mobile');
+  expect(screen.getByRole('img', { name: /schedules a pickup/i })).toBeVisible();
+  expect(screen.queryByRole('img', { name: /hash ring/i })).toBeNull();
   expect(screen.getByText('2025 onwards')).toBeInTheDocument();
   expect(screen.queryByText('Through 2024')).toBeNull();
   expect(screen.getByRole('link', { name: /View dormdash.*GitHub/i })).toBeVisible();
   select('Networks');
+  expect(screen.getByRole('img', { name: /retransmits a lost packet/i })).toBeVisible();
   expect(screen.getByText('Through 2024')).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /View tcp.*GitHub/i })).toBeVisible();
   expect(screen.queryByRole('button', { name: 'All' })).toBeNull();
@@ -51,4 +73,23 @@ test('projects default to Systems and keep one category selected', () => {
   expect(screen.getByRole('button', { name: 'Networks', pressed: true })).toBeInTheDocument();
   expect(screen.queryByText('2025 onwards')).toBeNull();
   expect(screen.getByRole('article', { name: 'TCP Communication Instance' })).toBeVisible();
+});
+
+test('a project link selects and focuses its article until a category is chosen', async () => {
+  const originalUrl = window.location.href;
+  // jsdom implements focus but has no layout engine for scrolling.
+  const originalScroll = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = jest.fn();
+  window.history.replaceState(null, '', '#tcp');
+  try {
+    render(<App />);
+    const article = await screen.findByRole('article', { name: 'TCP Communication Instance' });
+    await waitFor(() => expect(article).toHaveFocus());
+    fireEvent.click(screen.getByRole('button', { name: 'Data' }));
+    expect(window.location.hash).toBe('#projects');
+    expect(screen.getByRole('article', { name: 'Video Game Library DBMS' })).toBeVisible();
+  } finally {
+    Element.prototype.scrollIntoView = originalScroll;
+    window.history.replaceState(null, '', originalUrl);
+  }
 });

@@ -2,15 +2,13 @@
   "name": "my_portfolio",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://YahyaMajd.github.io/my_portfolio", 
+  "homepage": "https://YahyaMajd.github.io/my_portfolio",
   "dependencies": {
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-scripts": "5.0.1",
-    "web-vitals": "^2.1.4"
+    "react-scripts": "5.0.1"
   },
   "scripts": {
     "start": "react-scripts start",
@@ -19,7 +17,7 @@
     "eject": "react-scripts eject",
     "dev": "react-scripts start",
     "predeploy": "GENERATE_SOURCEMAP=false npm run build",
-    "deploy": "gh-pages -d build -s '**/*.{html,js,css,svg,woff2,png,webp,jpg,txt,ico,json}'"
+    "deploy": "gh-pages -d build -s '**/*.{html,js,css,svg,woff2,png,webp,jpg,txt,ico,json,mp4}'"
   },
   "eslintConfig": {
     "extends": [
